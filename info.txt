@@ -1,0 +1,31 @@
+my-app/
+├── public/                 # Static assets (favicons, images)
+│   └── favicon.ico
+├── src/                    # ALL application source code
+│   ├── app/                # App Router (Pages, Layouts, APIs)
+│   │   ├── (auth)/         # Route Group for Auth (No URL impact)
+│   │   │   ├── login/
+│   │   │   │   └── page.js # Login Page
+│   │   │   └── signup/
+│   │   │       └── page.js # Signup Page
+│   │   ├── (dashboard)/    # Route Group for Protected pages
+│   │   │   └── dashboard/
+│   │   │       └── page.js # Dashboard Page
+│   │   ├── api/            # Serverless API Routes
+│   │   │   └── auth/
+│   │   │       └── route.js# Combined API logic
+│   │   ├── globals.css     # Global Tailwind styles
+│   │   ├── layout.js       # Root Layout (Navbar lives here)
+│   │   └── page.js         # Home Page (Landing page)
+│   ├── components/         # Reusable UI components
+│   │   ├── Navbar.js       # Dynamic Navbar
+│   │   └── Sidebar.js      # Dashboard sidebar
+│   ├── lib/                # Database and backend helpers
+│   │   └── mongodb.js      # Native MongoDB connection singleton
+│   └── middleware.js       # Route protection & security
+├── .env                    # Environment variables (DB URL)
+├── .gitignore              # Files to hide from Git (.next, .env)
+├── jsconfig.json           # Absolute import settings (@/*)
+├── next.config.mjs         # Next.js configuration
+├── package.json            # Dependencies and scripts
+└── postcss.config.mjs      # Tailwind CSS configuration
