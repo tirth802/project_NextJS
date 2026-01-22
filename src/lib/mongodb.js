@@ -1,6 +1,5 @@
 import { MongoClient } from "mongodb";
 
-
 if (!process.env.DATABASE_URL) {
   throw new Error('Invalid/Missing environment variable: "DATABASE_URL"');
 }

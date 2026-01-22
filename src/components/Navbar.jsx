@@ -1,45 +1,37 @@
-"use client"
+import { cookies } from "next/headers";
+import { decrypt } from "@/lib/auth";
+import Link from "next/link";
 
-import Link from "next/link"
-import { useState } from "react"
+export default async function Navbar() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("session")?.value;
+  const user = token ? await decrypt(token) : null;
 
-const Navbar = () => {
-    const[isLogin,setIsLogin]=useState(false)
   return (
-    <nav className="flex justify-between items-center p-4 bg-white shadow-md text-black">
-      <div className="text-xl font-bold">
-        <Link href="/">MyBrand</Link>
+    <nav className="flex justify-between items-center px-10 py-5  border-b border-emerald-50 sticky top-0 z-50 backdrop-blur-md bg-white/90">
+      <Link href="/" className="flex items-center gap-2 group">
+        <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-200 rotate-3 group-hover:rotate-0 transition-all">
+          <span className="text-white text-2xl font-bold">+</span>
+        </div>
+        <span className="text-2xl font-black text-slate-800 tracking-tight">e<span className="text-emerald-600">Health</span></span>
+      </Link>
+      
+      <div className="hidden md:flex gap-8 items-center font-semibold text-slate-600">
+        <Link href="/medicine" className="hover:text-emerald-600">Pharmacy</Link>
+        <Link href="/wellness" className="hover:text-emerald-600">Wellness</Link>
+        <Link href="/nutrition" className="hover:text-emerald-600">Health Food</Link>
       </div>
 
-      <div className="flex gap-6 font-medium">
-        <Link href="/" className="hover:text-blue-600">Home</Link>
-        
-        {/* If Logged In, show Dashboard and Logout */}
-        {isLogin ? (
-          <>
-            <Link href="/dashboard" className="hover:text-blue-600">Dashboard</Link>
-            <button 
-              onClick={() => setIsLogin(false)}
-              className="text-red-500 hover:text-red-700"
-            >
-              Logout
-            </button>
-          </>
+      <div className="flex gap-5 items-center">
+        {user ? (
+          <div className="flex items-center gap-4">
+            <Link href="/dashboard" className="text-emerald-600 font-bold bg-emerald-50 px-4 py-2 rounded-lg">Dashboard</Link>
+            <a href="/api/auth" className="text-red-500 text-sm hover:underline">Sign Out</a>
+          </div>
         ) : (
-          /* If NOT Logged In, show Login and Sign Up */
-          <>
-            <Link href="/login" className="hover:text-blue-600">Login</Link>
-            <Link 
-              href="/signup" 
-              className="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700"
-            >
-              Sign Up
-            </Link>
-          </>
+          <Link href="/login" className="bg-emerald-600 text-white px-6 py-2.5 rounded-full font-bold hover:shadow-xl hover:shadow-emerald-200 transition-all">Join Platform</Link>
         )}
       </div>
     </nav>
-  )
+  );
 }
-
-export default Navbar

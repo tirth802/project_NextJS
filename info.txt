@@ -22,6 +22,7 @@ my-app/
 │   │   └── Sidebar.js      # Dashboard sidebar
 │   ├── lib/                # Database and backend helpers
 │   │   └── mongodb.js      # Native MongoDB connection singleton
+|   |   └── auth.js         # NEW: JWT Token Logic (Keys)
 │   └── middleware.js       # Route protection & security
 ├── .env                    # Environment variables (DB URL)
 ├── .gitignore              # Files to hide from Git (.next, .env)
