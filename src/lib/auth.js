@@ -16,6 +16,13 @@ export async function encrypt(payload) {
     .sign(secret);
 }
 
+export async function createRestToken(email) {
+  return await new SignJWT ({email})
+  .setProtectedHeader({alg:'HS256'})
+  .setIssuedAt()
+  .setExpirationTime("15m")
+  .sign(secret)
+}
 // Function to verify and decode the token
 export async function decrypt(token) {
   try {
