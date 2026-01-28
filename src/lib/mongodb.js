@@ -1,10 +1,10 @@
 import { MongoClient } from "mongodb";
 
-if (!process.env.DATABASE_URL) {
+if (!process.env.DATABASE_URL || "mongodb://localhost:27017/my_fullstack_db") {
   throw new Error('Invalid/Missing environment variable: "DATABASE_URL"');
 }
 
-const uri = process.env.DATABASE_URL;
+const uri = process.env.DATABASE_URL || "mongodb://localhost:27017/my_fullstack_db";
 const options = {};
 
 let client;
